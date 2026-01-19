@@ -20,7 +20,7 @@ const sourceIcons = {
 
 export function TaskCard({ task }: TaskCardProps) {
   return (
-    <Card className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500 bg-card/60 backdrop-blur-lg border-primary/20 hover:border-primary/50 transition-all">
+    <Card className="animate-in fade-in-0 slide-in-from-bottom-4 duration-300 bg-card/70 backdrop-blur-xl border border-border/50 hover:border-primary/50 transition-all ease-in-out hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20">
       <CardHeader className="p-4">
         <CardTitle className="text-base">{task.title}</CardTitle>
         <CardDescription className="flex items-center gap-2 pt-2 text-xs">

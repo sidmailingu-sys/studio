@@ -43,7 +43,7 @@ export function LiveTerminal() {
   }, [logs]);
 
   return (
-    <div className="h-full rounded-lg bg-black/80 p-4 font-code text-sm text-success backdrop-blur-sm">
+    <div className="h-full rounded-lg bg-card/80 p-4 font-code text-sm text-success backdrop-blur-xl">
       <h3 className="mb-2 text-base font-semibold text-white/90">Live Terminal</h3>
       <ScrollArea className="h-[calc(100%-2rem)]" ref={scrollAreaRef}>
         <div className="flex flex-col gap-1">
