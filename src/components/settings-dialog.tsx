@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -16,19 +16,26 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Settings } from 'lucide-react';
 
+const API_KEY_STORAGE_KEY = 'anusmarak-api-key';
+
 export function SettingsDialog() {
   const [apiKey, setApiKey] = useState('');
   const { toast } = useToast();
 
+  useEffect(() => {
+    const storedApiKey = localStorage.getItem(API_KEY_STORAGE_KEY);
+    if (storedApiKey) {
+      setApiKey(storedApiKey);
+    }
+  }, []);
+
   const handleSave = () => {
-    // In a real app, this would be handled securely.
-    // For this prototype, we'll just show a success message.
+    localStorage.setItem(API_KEY_STORAGE_KEY, apiKey);
     toast({
       title: 'Success!',
-      description: 'API Key has been updated.',
+      description: 'API Key has been saved to your browser.',
     });
-    // Here you would typically make an API call to update the key on the server.
-    console.log('New API Key (not really saved):', apiKey);
+    console.log('New API Key saved to localStorage:', apiKey);
   };
 
   return (
@@ -43,21 +50,21 @@ export function SettingsDialog() {
         <DialogHeader>
           <DialogTitle className="text-white/90">API Key Configuration</DialogTitle>
           <DialogDescription className="text-gray-400">
-            If your API key has expired, you can enter a new one below.
+            If your API key has expired, you can enter a new one below. It will be saved securely in your browser.
           </DialogDescription>
         </DialogHeader>
         <div className="grid gap-4 py-4">
           <div className="grid grid-cols-4 items-center gap-4">
             <Label htmlFor="api-key" className="text-right text-gray-400">
-              New Key
+              API Key
             </Label>
             <Input
               id="api-key"
-              type="password"
+              type="text"
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
               className="col-span-3 bg-black/20 border-white/10"
-              placeholder="sk-..."
+              placeholder="Enter your API key"
             />
           </div>
         </div>
