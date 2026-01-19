@@ -14,12 +14,6 @@ Open http://localhost:3000
 
 © 2026 Hakla Systems
 
-pgsql
-Copy code
-
-Ye **perfect fit** hai: clean, sharp, reviewer-friendly.  
-Aur chhota chahiye to bol — **2-line version** bhi bana deta hoon.
-
 
 
 
