@@ -7,6 +7,7 @@ export const initialTasks: Task[] = [
   {
     id: 'TASK-1',
     title: 'Thermodynamics Problem Set',
+    description: 'Prof. Sharma: "Submit the lab report by 5 PM sharp. Don\'t forget the graphs."',
     source: 'WhatsApp',
     status: 'Pending',
     deadline: addDays(now, 2).toISOString(),
@@ -15,6 +16,7 @@ export const initialTasks: Task[] = [
   {
     id: 'TASK-2',
     title: 'Submit Physics Report',
+    description: 'Email from HOD: "Please submit your final year project report."',
     source: 'Gmail',
     status: 'Pending',
     deadline: addDays(now, 5).toISOString(),
@@ -23,6 +25,7 @@ export const initialTasks: Task[] = [
   {
     id: 'TASK-3',
     title: 'Project Proposal Draft',
+    description: 'A reminder to self to finish the draft for the new project.',
     source: 'WhatsApp',
     status: 'Done',
     deadline: subDays(now, 2).toISOString(),
@@ -31,6 +34,7 @@ export const initialTasks: Task[] = [
   {
     id: 'TASK-4',
     title: 'EE-201 Lab Submission',
+    description: 'From classmate: "Can you send the EE-201 lab files?"',
     source: 'Gmail',
     status: 'Incoming',
     deadline: addDays(now, 10).toISOString(),
@@ -39,19 +43,19 @@ export const initialTasks: Task[] = [
 ];
 
 export const initialLogs: Log[] = [
-  { id: 'LOG-1', timestamp: subHours(now, 2), message: 'Agent connected. System nominal.' },
-  { id: 'LOG-2', timestamp: subHours(now, 1), message: '[10:02 AM] Scanned WhatsApp: "Can you send the EE-201 lab files?"' },
-  { id: 'LOG-3', timestamp: subHours(now, 1), message: '[10:03 AM] Intent Detected: Assignment' },
-  { id: 'LOG-4', timestamp: subHours(now, 1), message: '[10:03 AM] Memory Updated. New task created: TASK-4' },
+  { id: 'LOG-1', timestamp: subHours(now, 2), message: 'Connection established. System nominal.' },
+  { id: 'LOG-2', timestamp: subHours(now, 1), message: 'Scanning background services...' },
+  { id: 'LOG-3', timestamp: subHours(now, 1), message: 'Syncing with com.hakla.anusmarak' },
 ];
 
 type PotentialTask = {
   title: string;
   source: 'WhatsApp' | 'Gmail';
   deadlineDays: number;
+  description: string;
 }
 export const newPotentialTasks: PotentialTask[] = [
-  { title: 'Data Structures Quiz', source: 'WhatsApp', deadlineDays: 3 },
-  { title: 'Prepare for Mid-term review', source: 'Gmail', deadlineDays: 7 },
-  { title: 'Buy groceries', source: 'WhatsApp', deadlineDays: 1 },
+  { title: 'Data Structures Quiz', source: 'WhatsApp', deadlineDays: 3, description: 'Quiz on trees and graphs.' },
+  { title: 'Prepare for Mid-term review', source: 'Gmail', deadlineDays: 7, description: 'Review all notes from the past month.' },
+  { title: 'Buy groceries', source: 'WhatsApp', deadlineDays: 1, description: 'Milk, bread, and eggs.' },
 ];

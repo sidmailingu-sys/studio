@@ -1,36 +1,49 @@
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import { MessageSquare, Mail } from 'lucide-react';
-import { DeadlineCountdown } from './deadline-countdown';
+import { isToday, isTomorrow, differenceInDays } from 'date-fns';
 import type { Task } from '@/lib/types';
 
 type TaskCardProps = {
   task: Task;
+  animationDelay?: string;
 };
 
 const sourceIcons = {
-  WhatsApp: <MessageSquare className="h-4 w-4" />,
-  Gmail: <Mail className="h-4 w-4" />,
+  WhatsApp: '💬',
+  Gmail: '✉️',
 };
 
-export function TaskCard({ task }: TaskCardProps) {
+const getDeadlineBadge = (deadline: string) => {
+    const deadlineDate = new Date(deadline);
+    const now = new Date();
+    
+    if (isToday(deadlineDate)) {
+        return <span className="text-xs font-bold bg-destructive/20 text-destructive px-3 py-1 rounded-full border border-destructive/20">TODAY</span>;
+    }
+    if (isTomorrow(deadlineDate)) {
+        return <span className="text-xs font-bold bg-primary/20 text-primary px-3 py-1 rounded-full border border-primary/20">TOMORROW</span>;
+    }
+    const daysLeft = differenceInDays(deadlineDate, now);
+    if (daysLeft > 0) {
+        return <span className="text-xs font-bold text-gray-500 px-3 py-1">{daysLeft} DAYS LEFT</span>
+    }
+    return <span className="text-xs font-bold text-gray-500 px-3 py-1">PAST DUE</span>
+}
+
+export function TaskCard({ task, animationDelay = '0s' }: TaskCardProps) {
   return (
-    <Card className="animate-in fade-in-0 slide-in-from-bottom-4 duration-300 bg-card/70 backdrop-blur-xl border border-border/50 hover:border-primary/50 transition-all ease-in-out hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/20">
-      <CardHeader className="p-4">
-        <CardTitle className="text-base">{task.title}</CardTitle>
-        <CardDescription className="flex items-center gap-2 pt-2 text-xs">
-          {sourceIcons[task.source]}
-          <span>Source: {task.source}</span>
-        </CardDescription>
-      </CardHeader>
-      <CardFooter className="p-4 pt-0">
-        <DeadlineCountdown deadline={task.deadline} />
-      </CardFooter>
-    </Card>
+    <div className="glass-card p-6 animate-float" style={{ animationDelay }}>
+        <div className="flex justify-between items-start mb-4">
+            <div className="h-10 w-10 rounded-full bg-white/5 flex items-center justify-center">
+                <span className="text-lg">{sourceIcons[task.source]}</span>
+            </div>
+            {getDeadlineBadge(task.deadline)}
+        </div>
+        <h3 className="font-heading text-lg mb-2 text-white/90">{task.title}</h3>
+        <p className="text-sm text-gray-400 leading-relaxed mb-4 h-12 overflow-hidden">
+            {task.description}
+        </p>
+        <div className="w-full bg-gray-800 h-1 rounded-full overflow-hidden">
+            <div className="bg-primary h-full w-3/4"></div>
+        </div>
+    </div>
   );
 }

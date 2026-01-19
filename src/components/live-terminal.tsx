@@ -7,12 +7,10 @@ import { initialLogs } from '@/lib/mock-data';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 const mockNewLogs = [
-  "Scanned WhatsApp: 'Team meeting at 4 PM today.'",
-  "Intent Detected: Calendar Event",
-  "Memory Updated. Event added to calendar.",
-  "Scanned Gmail: 'Invoice #5829 from Acme Corp'",
-  "Intent Detected: Finance",
-  "Memory Updated. Marked for payment.",
+  "Reading WhatsApp notification...",
+  "Analyzed text pattern.",
+  "New task object created.",
+  "Memory updated via Firebase."
 ];
 
 export function LiveTerminal() {
@@ -25,10 +23,10 @@ export function LiveTerminal() {
       const newLog: Log = {
         id: `LOG-${Date.now()}`,
         timestamp: new Date(),
-        message: `[${format(new Date(), 'hh:mm:ss a')}] ${randomLogMessage}`,
+        message: randomLogMessage,
       };
-      setLogs((prevLogs) => [...prevLogs, newLog]);
-    }, 7000); // Add a new log every 7 seconds
+      setLogs((prevLogs) => [newLog, ...prevLogs]);
+    }, 4000);
 
     return () => clearInterval(intervalId);
   }, []);
@@ -37,26 +35,33 @@ export function LiveTerminal() {
     if (scrollAreaRef.current) {
         const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
         if (viewport) {
-            viewport.scrollTop = viewport.scrollHeight;
+            viewport.scrollTop = 0;
         }
     }
   }, [logs]);
 
   return (
-    <div className="h-full rounded-lg bg-card/80 p-4 font-code text-sm text-success backdrop-blur-xl">
-      <h3 className="mb-2 text-base font-semibold text-white/90">Live Terminal</h3>
-      <ScrollArea className="h-[calc(100%-2rem)]" ref={scrollAreaRef}>
-        <div className="flex flex-col gap-1">
-          {logs.map((log) => (
-            <p key={log.id} className="whitespace-pre-wrap break-words">
-              <span className="text-muted-foreground/80 mr-2">
-                {format(log.timestamp, 'HH:mm:ss')}
-              </span>
-              {log.message.split('] ')[1] || log.message}
-            </p>
-          ))}
+    <div className="flex h-full flex-col">
+      <h2 className="mb-6 text-xl font-heading text-gray-200">LIVE FEED</h2>
+      <div className="glass-card relative flex flex-1 flex-col overflow-hidden p-6">
+        <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+        
+        <ScrollArea className="flex-1" ref={scrollAreaRef}>
+          <div className="font-mono text-xs space-y-4 text-gray-400">
+            {logs.map((log) => (
+              <div key={log.id} className="flex gap-3">
+                <span className="text-primary">{format(log.timestamp, 'HH:mm:ss')}</span>
+                <span>{log.message}</span>
+              </div>
+            ))}
+          </div>
+        </ScrollArea>
+
+        <div className="mt-4 flex items-center gap-2 border-t border-white/5 pt-4">
+          <span className="text-primary animate-pulse">●</span>
+          <span className="text-xs tracking-widest text-gray-500">LISTENING FOR DATA...</span>
         </div>
-      </ScrollArea>
+      </div>
     </div>
   );
 }

@@ -4,19 +4,19 @@ import { TaskBoard } from '@/components/task-board/task-board';
 
 export default function Home() {
   return (
-    <div className="flex h-screen flex-col bg-background">
+    <div className="relative flex h-screen flex-col overflow-hidden bg-background">
+      <div className="ambient-glow animate-blob top-0 left-0"></div>
+      <div className="ambient-glow animate-blob bottom-0 right-0" style={{background: 'radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 70%)', animationDelay: '2s'}}></div>
+
       <AppHeader />
-      <main className="flex-1 overflow-hidden">
-        <div className="grid h-full grid-cols-1 lg:grid-cols-3">
-          <div className="lg:col-span-2 overflow-y-auto">
-            <div className="p-4 sm:p-6 lg:p-8">
-              <TaskBoard />
-            </div>
+
+      <main className="flex-1 overflow-hidden p-10 pt-0">
+        <div className="grid h-full grid-cols-12 gap-8">
+          <div className="col-span-12 lg:col-span-8 overflow-y-auto">
+            <TaskBoard />
           </div>
-          <div className="hidden h-full border-l border-border/50 lg:block">
-            <div className="h-full p-4">
-              <LiveTerminal />
-            </div>
+          <div className="hidden h-full lg:col-span-4 lg:block">
+            <LiveTerminal />
           </div>
         </div>
       </main>
