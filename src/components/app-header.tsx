@@ -15,7 +15,7 @@ export function AppHeader() {
   }, []);
 
   return (
-    <header className="z-50 flex h-24 items-center justify-between px-10">
+    <header className="z-50 flex h-24 items-center justify-between px-10 border-b border-white/5">
       <div>
         <h1 className="font-heading text-3xl tracking-wider text-white">
           ANUSMARAK

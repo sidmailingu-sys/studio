@@ -59,7 +59,7 @@ export function LiveTerminal() {
 
         <div className="mt-4 flex items-center gap-2 border-t border-white/5 pt-4">
           <span className="text-primary animate-pulse">●</span>
-          <span className="text-xs tracking-widest text-gray-500">LISTENING FOR DATA...</span>
+          <span className="text-xs tracking-widest text-primary/70 animate-pulse" style={{ animationDelay: '0.5s' }}>LISTENING FOR DATA...</span>
         </div>
       </div>
     </div>
