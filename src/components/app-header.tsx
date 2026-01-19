@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { CalendarDays } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { SettingsDialog } from './settings-dialog';
 
 export function AppHeader() {
   const [isOnline, setIsOnline] = useState(true);
@@ -37,6 +38,7 @@ export function AppHeader() {
                 <span className="text-xs font-semibold tracking-wide">PLANNER</span>
             </Button>
         </Link>
+        <SettingsDialog />
         <div className="glass-card flex items-center gap-4 rounded-full border-white/5 px-6 py-3">
           <div className="flex items-center gap-2">
             <div className="relative flex h-2 w-2">
